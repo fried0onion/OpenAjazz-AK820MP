@@ -318,6 +318,7 @@ OpenAjazz-AK820MP/
 │   │   ├── Header.tsx             # Page title, connection pill, safe-mode chip, theme
 │   │   ├── ThemeToggle.tsx        # Persisted dark/light theme switch
 │   │   ├── AiDisclaimer.tsx       # Global AI disclaimer banner
+│   │   ├── SiteFooter.tsx         # Unofficial / not-affiliated legal footer
 │   │   ├── KeyboardCanvas.tsx     # Select/paint/animatable keyboard stage
 │   │   ├── EffectPreview.tsx      # Animated firmware-effect thumbnails
 │   │   ├── LiveCanvas.tsx         # Host-driven live-frame preview
