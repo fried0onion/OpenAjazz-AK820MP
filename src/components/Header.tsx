@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Unplug, Usb } from 'lucide-react';
+import { Unplug, Usb } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { NAV_BY_ID, type TabId } from '../navigation';
 
@@ -78,11 +78,6 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           )}
         </div>
-
-        <span className="safe-chip" title="Only hardware-verified commands are enabled">
-          <ShieldCheck size={14} strokeWidth={1.9} />
-          Safe mode
-        </span>
 
         <ThemeToggle />
 
