@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0c0d10" />
+    <meta
+      name="description"
+      content="OpenAjazz: a WebHID configurator and diagnostics toolkit for the AJAZZ AK820 Max Plus keyboard."
+    />
+    <meta property="og:title" content="OpenAjazz — AK820 Max Plus WebHID Configurator" />
+    <meta
+      property="og:description"
+      content="Control lighting, paint per-key colours, remap keys, record macros, sync music and read battery status directly in Chromium via WebHID."
+    />
+    <meta property="og:type" content="website" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('openajazz-theme');
+        document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+    <title>OpenAjazz — AK820 Max Plus WebHID Configurator</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

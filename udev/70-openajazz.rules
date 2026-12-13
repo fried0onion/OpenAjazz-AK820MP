@@ -1,0 +1,4 @@
+# AJAZZ AK820 Max Plus — grant the logged-in user access to the vendor
+# configuration interface only. Typing interfaces stay root-only.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1a2c", ATTRS{idProduct}=="a036", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1a2c", ATTRS{idProduct}=="8fff", TAG+="uaccess"
