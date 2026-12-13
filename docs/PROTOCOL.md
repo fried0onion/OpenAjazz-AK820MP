@@ -117,6 +117,10 @@ AA 55 CC 33 07 [mode−1] [brightness−1] [speed−1] [direction] [colourIndex]
 
 Modes `10`, `13`, `14` and `20–21` are disabled in the vendor layout for this board.
 
+Modes `4` (Ejection) and `12` (Scroll) are **reactive**: Ejection fires along the pressed key's
+row, and Scroll sends the pressed key's column sideways. This is firmware behaviour, not a
+missing animation. The app labels them “reacts to typing” and simulates presses in previews.
+
 ---
 
 ## Per-key custom colours — mode 24
@@ -164,6 +168,10 @@ AA 55 CC 33 0E [battery] [power] …
 
 The vendor app treats 1 and 3 as “charger connected”. This app polls every 5 s and treats
 state `0` as “no keyboard behind this link” (relevant for the receiver).
+
+**2.4 GHz ambiguity:** the receiver can report state `1` while the keyboard is on battery, so
+`1` is not a reliable charging flag over RF. The app maps wireless `1`/`2` to “On battery”,
+wireless `3` to “Fully charged”, and only shows the charging indicator on wired USB.
 
 ---
 

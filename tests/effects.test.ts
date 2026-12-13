@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HARDWARE_EFFECTS, KEYS } from '../src/types/ajazz';
-import { frameForEffect, frameFromHexMap, hexToRgb, hsv } from '../src/lib/effects';
+import { frameForEffect, frameFromHexMap, hexToRgb, hsv, autoPresses, REACTIVE_MODES } from '../src/lib/effects';
 import { liveFrame, type LiveStyle } from '../src/lib/live';
 
 describe('colour helpers', () => {
@@ -81,3 +81,34 @@ describe('live frames', () => {
     expect(frame[15]).toEqual([255, 0, 0]);
   });
 });
+describe('reactive firmware effects', () => {
+  it('marks Ejection and Scroll as reactive', () => {
+    expect(REACTIVE_MODES.has(4)).toBe(true);
+    expect(REACTIVE_MODES.has(12)).toBe(true);
+  });
+
+  it('simulates presses so reactive previews are not dead', () => {
+    const presses = autoPresses(2.0);
+    expect(presses.length).toBeGreaterThan(0);
+    for (const press of presses) {
+      expect(press.at).toBeLessThanOrEqual(2.0);
+    }
+  });
+
+  it('lights keys over time for both reactive effects', () => {
+    for (const mode of [4, 12]) {
+      const early = frameForEffect(
+        { mode, brightness: 5, speed: 3, direction: 0, colorIndex: 7 },
+        0.4,
+      );
+      const later = frameForEffect(
+        { mode, brightness: 5, speed: 3, direction: 0, colorIndex: 7 },
+        0.9,
+      );
+      const lit = Object.values(early).filter((rgb) => Math.max(...rgb) > 0).length;
+      expect(lit).toBeGreaterThan(0);
+      expect(early).not.toEqual(later);
+    }
+  });
+});
+

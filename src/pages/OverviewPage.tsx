@@ -99,7 +99,9 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ state, onConnect }) 
           </div>
           <div className="muted" style={{ fontSize: '0.76rem' }}>
             {state.isConnected
-              ? state.powerName
+              ? state.linkKind === 'wireless'
+                ? `${state.powerName}. Charging state is not reported reliably over 2.4 GHz.`
+                : state.powerName
               : 'Connect over USB or 2.4 GHz to read the status reply.'}
           </div>
         </div>

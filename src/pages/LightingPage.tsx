@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArchiveRestore, ChevronLeft, ChevronRight, Moon, Power, Sun } from 'lucide-react';
+import { ArchiveRestore, ChevronLeft, ChevronRight, Moon, Power, Sparkles, Sun } from 'lucide-react';
 import {
   EFFECT_BY_MODE,
   HARDWARE_EFFECTS,
@@ -8,6 +8,7 @@ import {
 } from '../types/ajazz';
 import { device, type DeviceState } from '../services/deviceService';
 import { EffectPreview } from '../components/EffectPreview';
+import { REACTIVE_MODES } from '../lib/effects';
 import { KeyboardCanvas } from '../components/KeyboardCanvas';
 
 interface LightingPageProps {
@@ -90,6 +91,18 @@ export const LightingPage: React.FC<LightingPageProps> = ({ state }) => {
           panel shows the last value sent or saved in this browser.
         </p>
       </div>
+
+      {active && REACTIVE_MODES.has(active.mode) && (
+        <p className="inline-note">
+          <Sparkles size={15} strokeWidth={1.8} />
+          <span>
+            <strong>{active.name}</strong> reacts to typing:{' '}
+            {active.mode === 4
+              ? 'a pressed key fires left and right along its row.'
+              : 'a pressed key sends its whole column sideways.'}
+          </span>
+        </p>
+      )}
 
       {mode === 'simple' ? (
         <div className="cards two">
@@ -202,7 +215,7 @@ export const LightingPage: React.FC<LightingPageProps> = ({ state }) => {
                       }}
                     />
                     <span className="name">{effect.name}</span>
-                    {effect.category === 'reactive' && <em className="tag">key reactive</em>}
+                    {REACTIVE_MODES.has(effect.mode) && <em className="tag">reacts to typing</em>}
                   </button>
                 );
               })}

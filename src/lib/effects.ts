@@ -84,6 +84,58 @@ function rand(seed: number, salt = 0): number {
   return (x >>> 0) / 4294967295;
 }
 
+/** Firmware effects that only fire when a key is pressed. */
+export const REACTIVE_MODES = new Set([4, 12]);
+
+export interface EffectPress {
+  led: number;
+  /** Seconds on the animation clock. */
+  at: number;
+}
+
+const PRESS_EVERY = 0.9;
+const LEDS = Object.keys(KEY_POSITIONS)
+  .map(Number)
+  .sort((a, b) => a - b);
+
+/** Deterministic simulated presses so reactive previews are not dead. */
+export function autoPresses(t: number, keep = 3): EffectPress[] {
+  const slot = Math.floor(t / PRESS_EVERY);
+  const out: EffectPress[] = [];
+  for (let s = Math.max(0, slot - keep + 1); s <= slot; s += 1) {
+    const led = LEDS[Math.floor(rand(s, 7) * LEDS.length) % LEDS.length];
+    out.push({ led, at: s * PRESS_EVERY });
+  }
+  return out;
+}
+
+function pressWave(
+  u: number,
+  row: number,
+  t: number,
+  sp: number,
+  presses: EffectPress[],
+  sameRow: boolean,
+): [number, number] {
+  let best = 0;
+  let hue = 0;
+  for (const press of presses) {
+    const age = t - press.at;
+    if (age < 0 || age >= 2.2) continue;
+    const pos = KEY_POSITIONS[press.led];
+    if (!pos) continue;
+    if (sameRow && pos.row !== row) continue;
+    const front = age * (0.35 + 0.25 * sp);
+    const intensity =
+      clamp01(1 - Math.abs(Math.abs(u - pos.u) - front) * 9) * (1 - age / 2.2);
+    if (intensity > best) {
+      best = intensity;
+      hue = pos.u + age * 0.15;
+    }
+  }
+  return [best, hue];
+}
+
 const brightnessScale = (level: number) => 0.2 + 0.8 * ((Math.max(1, Math.min(5, level)) - 1) / 4);
 const speedScale = (level: number) => 0.35 + 0.2 * Math.max(1, Math.min(5, level));
 
@@ -115,7 +167,7 @@ function colorFor(config: EffectConfig, effect: EffectDefinition | undefined, hu
 export function frameForEffect(
   config: EffectConfig,
   t: number,
-  options: { dim?: number } = {},
+  options: { dim?: number; presses?: EffectPress[] } = {},
 ): Record<number, Rgb> {
   const effect = EFFECT_BY_MODE[config.mode];
   const sp = speedScale(config.speed);
@@ -124,6 +176,10 @@ export function frameForEffect(
   const out: Record<number, Rgb> = {};
 
   if (config.lightsOff) return out;
+
+  const presses = REACTIVE_MODES.has(config.mode)
+    ? [...(options.presses ?? []), ...autoPresses(t)]
+    : [];
 
   for (const [key, pos] of Object.entries(KEY_POSITIONS)) {
     const led = Number(key);
@@ -149,9 +205,8 @@ export function frameForEffect(
         hue = v * 0.8 + t * 0.03;
         break;
       case 4: {
-        const distance = Math.abs(u - 0.5) * 2;
-        intensity = Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * (distance * 1.8 - t * sp * 0.5)), 2);
-        hue = distance * 0.7 + t * 0.03;
+        // Bidirectional ejection: a pressed key fires left and right along its row.
+        [intensity, hue] = pressWave(u, pos.row, t, sp, presses, true);
         break;
       }
       case 5:
@@ -187,10 +242,8 @@ export function frameForEffect(
         break;
       }
       case 12: {
-        const head = (t * sp * 0.25) % 1;
-        const distance = Math.min(Math.abs(u - head), 1 - Math.abs(u - head));
-        intensity = distance < 0.14 ? Math.pow(1 - distance / 0.14, 1.6) : 0.03;
-        hue = u * 0.5;
+        // Picture scroll: a pressed key sends its whole column sideways.
+        [intensity, hue] = pressWave(u, pos.row, t, sp, presses, false);
         break;
       }
       case 15: {

@@ -484,14 +484,14 @@ export const EFFECTS: EffectDefinition[] = [
   effect(1, 'ripple-lr', 'Ripple LR', 'motion', 'Ripples that travel from left to right across the board.', 71),
   effect(2, 'starry', 'Starry Dots', 'ambient', 'Random stars twinkle across the key field.', 3),
   effect(3, 'ripple-ud', 'Ripple UD', 'motion', 'Ripples that travel from top to bottom.', 71),
-  effect(4, 'ejection', 'Ejection', 'motion', 'Bidirectional bands ejecting away from the centre.', 67),
+  effect(4, 'ejection', 'Ejection', 'motion', 'A pressed key fires left and right along its row.', 67),
   effect(5, 'spectrum', 'Spectrum Cycle', 'ambient', 'The whole board cycles smoothly through the spectrum.', 3),
   effect(6, 'kaleidoscope', 'Kaleidoscope', 'motion', 'Mirrored colour patterns rotating across the keys.', 71),
   effect(7, 'static', 'Static', 'static', 'One uniform colour with no animation.', 65),
   effect(8, 'breathing', 'Breathing', 'ambient', 'The whole board fades in and out together.', 67),
   effect(9, 'cross', 'Cross', 'motion', 'Light crosses the board diagonally.', 71),
   effect(11, 'key-breathing', 'Key Breathing', 'reactive', 'Individual keys breathe at staggered phases.', 67),
-  effect(12, 'scroll', 'Scroll', 'motion', 'A picture-scroll sweep across the layout.', 67),
+  effect(12, 'scroll', 'Scroll', 'motion', 'A pressed key sends its whole column sideways.', 67),
   effect(15, 'top-bottom', 'Top & Bottom', 'motion', 'Alternating top and bottom rows light up.', 67),
   effect(16, 'rain', 'Rain', 'motion', 'Drops fall down the columns like rain.', 67),
   effect(17, 'windmill', 'Windmill', 'motion', 'A rotating windmill sweep.', 67),
@@ -617,4 +617,25 @@ export interface StatusInfo {
   powerName: string;
   onCharger: boolean;
   online: boolean;
+}
+
+/**
+ * The 2.4 GHz receiver reports power state 1 for both “on battery” and
+ * “charging” on several Semico/1A2C boards. Do not claim charging on that
+ * link; show the level and “On battery” instead. Wired reports are reliable.
+ */
+export function powerForLink(
+  status: StatusInfo,
+  link: LinkKind | null,
+): { onCharger: boolean; powerName: string } {
+  if (link !== 'wireless') {
+    return { onCharger: status.onCharger, powerName: status.powerName };
+  }
+  if (status.power === 1 || status.power === 2) {
+    return { onCharger: false, powerName: 'On battery' };
+  }
+  if (status.power === 3) {
+    return { onCharger: false, powerName: 'Fully charged' };
+  }
+  return { onCharger: false, powerName: status.powerName };
 }

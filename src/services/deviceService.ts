@@ -14,6 +14,7 @@ import {
   STORAGE_KEY,
   VENDOR_ID,
   defaultState,
+  powerForLink,
   type Colorway,
   type LightingState,
   type LinkKind,
@@ -300,11 +301,12 @@ class DeviceService {
         this.emit({ powerName: 'No reply', online: false });
         return;
       }
+      const power = powerForLink(status, this.state.linkKind);
       this.emit({
         battery: status.battery,
         power: status.power,
-        powerName: status.powerName,
-        onCharger: status.onCharger,
+        powerName: power.powerName,
+        onCharger: power.onCharger,
         online: status.online,
       });
     } catch (error) {
