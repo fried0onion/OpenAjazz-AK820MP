@@ -1,0 +1,11 @@
+name: openajazz-ak820mp
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/fried0onion/openajazz-ak820mp:latest
+    ports:
+      - "8080:80"
+    restart: unless-stopped

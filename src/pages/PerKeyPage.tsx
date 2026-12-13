@@ -197,8 +197,8 @@ export const PerKeyPage: React.FC<PerKeyPageProps> = ({ state }) => {
         <p className="muted" style={{ fontSize: '0.8rem', margin: 0 }}>
           Sending switches the keyboard to custom mode (24), prepares it with <span className="mono">0x0B</span>,
           then writes six 54-byte chunks (<span className="mono">0xF6–0xFB</span>) covering 108 LEDs.
-          This sequence is verified on hardware. The keyboard cannot report the stored map back, so
-          this page remembers the last values sent from this browser.
+          The keyboard cannot report the stored map back, so this page remembers the last values sent
+          from this browser.
         </p>
       </div>
     </div>

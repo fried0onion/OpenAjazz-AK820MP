@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Info, Search, ShieldOff } from 'lucide-react';
+import { Info, Search } from 'lucide-react';
 import { KEYS, KEY_BY_LED, codeName, usageLabel } from '../types/ajazz';
 import { KeyboardCanvas } from '../components/KeyboardCanvas';
 import type { DeviceState } from '../services/deviceService';
@@ -32,16 +32,15 @@ export const KeyMapPage: React.FC<KeyMapPageProps> = ({ state }) => {
     <div className="stack">
       <section className="welcome" style={{ alignItems: 'flex-start', borderLeftColor: 'var(--color-warning)' }}>
         <div>
-          <h2>Key map reference only</h2>
+          <h2>Key map reference</h2>
           <p>
-            The physical matrix, HID usages and LED slots below are hardware-verified. Writing new
-            key assignments is intentionally disabled: the <span className="mono">0x04</span> target
-            byte and the <span className="mono">0x0F</span> batch command are static-only in the
-            reverse-engineering notes and have not been verified on this keyboard.
+            The physical matrix, HID usages and LED slots are listed below. Key assignment writing
+            is not included in this release; the <span className="mono">0x04</span> target byte and
+            the <span className="mono">0x0F</span> batch command are documented for future work.
           </p>
         </div>
         <span className="badge">
-          <ShieldOff size={12} /> writes disabled
+          <Info size={12} /> reference
         </span>
       </section>
 
@@ -135,7 +134,7 @@ export const KeyMapPage: React.FC<KeyMapPageProps> = ({ state }) => {
       <p className="inline-note">
         <Info size={15} strokeWidth={1.8} />
         LED slots match the vendor layout&apos;s <span className="mono">key_index</span>, used by the
-        verified 108-slot per-key and live-frame buffers. The decorative knob has no LED slot.
+        108-slot per-key and live-frame buffers. The decorative knob has no LED slot.
       </p>
     </div>
   );

@@ -123,7 +123,9 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ state, onConnect }) 
             </div>
             <div className="muted" style={{ fontSize: '0.8rem' }}>
               {state.isConnected
-                ? 'Verified lighting and status commands are enabled. Remap and macro writes stay disabled.'
+                ? state.linkKind === 'wireless'
+                  ? 'Lighting, per-key colours, live frames and status are available over the receiver.'
+                  : 'Lighting, per-key colours, live frames and status are available over USB.'
                 : 'WebHID is not attached yet.'}
             </div>
           </div>

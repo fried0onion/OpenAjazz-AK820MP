@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ArchiveRestore, Check, ClipboardCopy, Download, ShieldCheck, Trash2, Upload } from 'lucide-react';
+import { ArchiveRestore, Check, ClipboardCopy, Download, Trash2, Upload } from 'lucide-react';
 import { COLORWAYS, EFFECT_BY_MODE, RESPONSE_OPTIONS, SLEEP_OPTIONS, STORAGE_KEY } from '../types/ajazz';
 import { device, type DeviceState } from '../services/deviceService';
 
@@ -65,16 +65,13 @@ export const BackupPage: React.FC<BackupPageProps> = ({ state }) => {
     <div className="stack">
       <section className="welcome" style={{ alignItems: 'flex-start' }}>
         <div>
-          <h2>Backup what this app is allowed to write</h2>
+          <h2>Backup your keyboard profile</h2>
           <p>
             The backup contains lighting, the stored per-key map, sleep/response/Fn settings and the
-            visual colourway. It deliberately excludes key remaps, macros and firmware state — those
-            write paths are disabled for safety.
+            visual colourway. It does not include key remaps, macros or firmware state.
           </p>
         </div>
-        <span className="badge">
-          <ShieldCheck size={12} /> verified fields only
-        </span>
+        <span className="badge">JSON profile</span>
       </section>
 
       <div className="cards three">
@@ -171,9 +168,8 @@ export const BackupPage: React.FC<BackupPageProps> = ({ state }) => {
           <Trash2 size={15} strokeWidth={1.8} className="muted" />
         </div>
         <p className="muted" style={{ margin: 0, fontSize: '0.82rem' }}>
-          Clear the values this browser remembers. Use the keyboard&apos;s own{' '}
-          <span className="mono">Fn + Space</span> hold if you actually want a hardware factory
-          reset — this app never sends that command.
+          Clear the values this browser remembers. This only affects the saved profile in this
+          browser; it does not change the keyboard.
         </p>
         <div className="row">
           <button type="button" className="btn danger" onClick={reset}>

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Mic, Power, Radio, ShieldCheck, SlidersHorizontal } from 'lucide-react';
+import { Mic, Power, Radio, SlidersHorizontal } from 'lucide-react';
 import { device, type DeviceState } from '../services/deviceService';
 import { AudioSpectrum, LIVE_STYLES, type LiveStyle } from '../lib/live';
 import { LiveCanvas } from '../components/LiveCanvas';
@@ -184,14 +184,13 @@ export const MusicPage: React.FC<MusicPageProps> = ({ state }) => {
 
         <section className="card">
           <div className="card-head">
-            <h3>Safety</h3>
-            <ShieldCheck size={15} strokeWidth={1.8} className="muted" />
+            <h3>Streaming notes</h3>
+            <Radio size={15} strokeWidth={1.8} className="muted" />
           </div>
           <p className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>
-            Live frames use the verified <span className="mono">0x09</span> stream begin and{' '}
-            <span className="mono">0xF0–0xF5</span> chunk commands. Stopping re-applies your stored
-            lighting; the keyboard also reverts on its own. No firmware, keymap or macro bytes are
-            sent.
+            Live frames use the <span className="mono">0x09</span> stream begin command and{' '}
+            <span className="mono">0xF0–0xF5</span> chunks. Stopping re-applies your stored lighting;
+            the keyboard also reverts on its own.
           </p>
         </section>
       </div>

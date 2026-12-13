@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Moon, Power, ShieldCheck, Sun } from 'lucide-react';
+import { ArchiveRestore, ChevronLeft, ChevronRight, Moon, Power, Sun } from 'lucide-react';
 import {
   EFFECT_BY_MODE,
   HARDWARE_EFFECTS,
@@ -68,7 +68,7 @@ export const LightingPage: React.FC<LightingPageProps> = ({ state }) => {
           </div>
           <div className="row">
             <button type="button" className="btn sm" onClick={() => void device.applySavedProfile()}>
-              <ShieldCheck size={14} strokeWidth={1.8} />
+              <ArchiveRestore size={14} strokeWidth={1.8} />
               Apply saved
             </button>
             {state.lightsOff ? (
@@ -86,8 +86,8 @@ export const LightingPage: React.FC<LightingPageProps> = ({ state }) => {
         </div>
 
         <p className="muted" style={{ fontSize: '0.78rem', margin: 0 }}>
-          All 16 firmware effects are hardware-verified. The keyboard has no lighting read-back, so
-          this panel shows the last value sent or saved in this browser.
+          All 16 firmware effects are available. The keyboard has no lighting read-back, so this
+          panel shows the last value sent or saved in this browser.
         </p>
       </div>
 

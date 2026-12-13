@@ -1,5 +1,5 @@
 import React from 'react';
-import { Gauge, Moon, Palette, ShieldCheck, Timer, ToggleLeft } from 'lucide-react';
+import { ArchiveRestore, Gauge, Palette, Timer, ToggleLeft } from 'lucide-react';
 import { COLORWAYS, RESPONSE_OPTIONS, SLEEP_OPTIONS } from '../types/ajazz';
 import { device, type DeviceState } from '../services/deviceService';
 import { KeyboardCanvas } from '../components/KeyboardCanvas';
@@ -113,35 +113,20 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ state }) => (
       </div>
     </section>
 
-    <div className="cards two">
-      <section className="card">
-        <div className="card-head">
-          <h3>Apply saved profile</h3>
-          <ShieldCheck size={16} strokeWidth={1.8} className="muted" />
-        </div>
-        <p className="muted" style={{ margin: 0, fontSize: '0.82rem' }}>
-          Re-sends the stored lighting or per-key map plus sleep, response and Fn settings. Use it
-          after reconnecting or after changing things with Fn shortcuts.
-        </p>
-        <div className="row">
-          <button type="button" className="btn primary" onClick={() => void device.applySavedProfile()} disabled={!state.isConnected}>
-            Apply saved profile
-          </button>
-        </div>
-      </section>
-
-      <section className="card">
-        <div className="card-head">
-          <h3>What is never sent</h3>
-          <Moon size={16} strokeWidth={1.8} className="muted" />
-        </div>
-        <ul className="plain-list">
-          <li>Firmware updates or bootloader commands</li>
-          <li>Factory reset (<span className="mono">0x08</span>) or keymap batch reset (<span className="mono">0x0F</span>)</li>
-          <li>Key assignment (<span className="mono">0x04</span>) or macro blocks (<span className="mono">0x00–0x02</span>)</li>
-          <li>Unknown vendor command <span className="mono">0x0A</span></li>
-        </ul>
-      </section>
-    </div>
+    <section className="card">
+      <div className="card-head">
+        <h3>Apply saved profile</h3>
+        <ArchiveRestore size={16} strokeWidth={1.8} className="muted" />
+      </div>
+      <p className="muted" style={{ margin: 0, fontSize: '0.82rem' }}>
+        Re-sends the stored lighting or per-key map plus sleep, response and Fn settings. Use it
+        after reconnecting or after changing things with Fn shortcuts.
+      </p>
+      <div className="row">
+        <button type="button" className="btn primary" onClick={() => void device.applySavedProfile()} disabled={!state.isConnected}>
+          Apply saved profile
+        </button>
+      </div>
+    </section>
   </div>
 );

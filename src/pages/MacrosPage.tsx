@@ -1,21 +1,20 @@
 import React from 'react';
-import { AlertTriangle, Calculator, FileCode2, KeyRound, ShieldOff } from 'lucide-react';
+import { AlertTriangle, Calculator, FileCode2, Info, KeyRound } from 'lucide-react';
 
 export const MacrosPage: React.FC = () => (
   <div className="stack">
     <section className="welcome" style={{ alignItems: 'flex-start', borderLeftColor: 'var(--color-warning)' }}>
       <div>
-        <h2>Macro and remap writing is intentionally disabled</h2>
+        <h2>Macros are not available in this release</h2>
         <p>
-          Both features exist in the vendor protocol, but neither write path has been verified on an
-          AK820 Max Plus. One reverse-engineering source calls the remap target byte &ldquo;default&rdquo;;
+          Both features exist in the vendor protocol, but this build does not write key assignments
+          or macros. One reverse-engineering source calls the remap target byte &ldquo;default&rdquo;;
           the other says the vendor never sends it. The macro block is documented only from static
-          analysis. Sending a wrong keymap or macro block can leave keys behaving unpredictably, so
-          this build exposes no controls that write them.
+          analysis.
         </p>
       </div>
       <span className="badge">
-        <ShieldOff size={12} /> no writes
+        <Info size={12} /> reference
       </span>
     </section>
 
@@ -91,9 +90,9 @@ export const MacrosPage: React.FC = () => (
 
     <p className="inline-note">
       <KeyRound size={15} strokeWidth={1.8} />
-      If you want to help enable this safely: run the vendor app once with a known remap/macro,
-      capture the exact bytes, and confirm the reset behaviour on hardware. Until then the app stays
-      read-only for key behaviour.
+      If you want to help enable this: run the vendor app once with a known remap/macro, capture
+      the exact bytes, and confirm the reset behaviour on hardware. The interfaces stay read-only
+      for now.
     </p>
   </div>
 );
