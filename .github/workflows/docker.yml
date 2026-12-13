@@ -21,8 +21,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # This repository uses the SHA-256 git object format.
+      # actions/checkout v6.0.3+ is required; v4 fails on SHA-256 repos.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3

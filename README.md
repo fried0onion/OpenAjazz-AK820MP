@@ -611,6 +611,9 @@ if you introduce path-based routing (the app uses hash navigation).
 - **CI:** lint, test and production build run only for pushes to `main`. Pull requests
   intentionally have no CI checks, and dev branches never trigger any workflow, Docker build,
   package or deployment.
+- **Git format:** this repository uses Git's SHA-256 object format. Both workflows pin
+  `actions/checkout@v7`; SHA-256 support requires v6.0.3 or newer, and older checkout actions
+  fail with `couldn't find remote ref <64-character-sha>`.
 
 ---
 
