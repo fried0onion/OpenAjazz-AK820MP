@@ -599,8 +599,9 @@ if you introduce path-based routing (the app uses hash navigation).
 - **Vercel:** production deployments come from `main` only; preview deployments are disabled.
 - **Docker:** `.github/workflows/docker.yml` runs only for pushes to `main` and publishes
   `latest` plus `sha-<commit>` tags to GHCR.
-- **CI:** lint, test and production build run for `main`, `dev-01` and pull requests. CI does
-  not deploy anything.
+- **CI:** lint, test and production build run only for pushes to `main`. Pull requests
+  intentionally have no CI checks, and dev branches never trigger any workflow, Docker build,
+  package or deployment.
 
 ---
 
