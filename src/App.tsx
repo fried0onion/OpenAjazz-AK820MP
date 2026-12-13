@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { MobileNav, Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { AiDisclaimer } from './components/AiDisclaimer';
+import { SiteFooter } from './components/SiteFooter';
 import { OverviewPage } from './pages/OverviewPage';
 import { LightingPage } from './pages/LightingPage';
 import { PerKeyPage } from './pages/PerKeyPage';
@@ -144,6 +145,7 @@ export function App() {
           {activeTab === 'settings' && <SettingsPage state={state} />}
 
           <AiDisclaimer />
+          <SiteFooter />
         </div>
       </div>
 
