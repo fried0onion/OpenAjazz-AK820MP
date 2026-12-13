@@ -1,5 +1,11 @@
 # OpenAjazz — AK820 Max Plus WebHID Configurator
 
+**[openak820mp.vercel.app](https://openak820mp.vercel.app)**
+
+[![CI](https://github.com/fried0onion/OpenAjazz-AK820MP/actions/workflows/ci.yml/badge.svg)](https://github.com/fried0onion/OpenAjazz-AK820MP/actions/workflows/ci.yml)
+[![Docker](https://github.com/fried0onion/OpenAjazz-AK820MP/actions/workflows/docker.yml/badge.svg)](https://github.com/fried0onion/OpenAjazz-AK820MP/actions/workflows/docker.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 An open-source, browser-based configurator for the **AJAZZ AK820 Max Plus** tri-mode RGB
 keyboard. It runs entirely in Chromium via the WebHID API — no desktop driver, no installer,
 no telemetry.
@@ -352,8 +358,10 @@ OpenAjazz-AK820MP/
 ├── udev/
 │   └── 70-openajazz.rules         # User access to the config interface only
 ├── .github/workflows/
-│   └── ci.yml                     # Lint, test and build on push/PR
+│   ├── ci.yml                     # Lint, test and build on push/PR
+│   └── docker.yml                 # GHCR multi-arch image build on main
 ├── Dockerfile                     # Multi-stage Node build + nginx runtime
+├── docker-compose.yml             # Local build / GHCR pull + port 8080
 ├── .dockerignore
 ├── LICENSE                        # MIT
 ├── .nvmrc                         # Node 22
@@ -529,6 +537,8 @@ Import loads values into the browser. Nothing is sent until you press **Apply sa
 
 ### Docker Compose
 
+Build and run locally:
+
 ```sh
 docker compose up -d --build
 # open http://localhost:8080
@@ -536,9 +546,18 @@ docker compose up -d --build
 docker compose down
 ```
 
-`docker-compose.yml` builds the same static nginx image and exposes it on port `8080`.
+Or use the prebuilt image:
+
+```sh
+docker compose pull
+docker compose up -d
+```
+
+`docker-compose.yml` exposes the static nginx image on port `8080`.
 
 ### Docker
+
+Build and run the image directly:
 
 ```sh
 docker build -t openajazz-ak820 .
@@ -546,10 +565,24 @@ docker run --rm -p 8080:80 openajazz-ak820
 # open http://localhost:8080
 ```
 
-The image is a static nginx build. The included `docker/nginx.conf` sets security headers,
-cache rules and SPA fallback.
+Prebuilt multi-arch images (`linux/amd64` and `linux/arm64`) are published to GitHub Container
+Registry on every push to `main`:
+
+```sh
+docker pull ghcr.io/fried0onion/openajazz-ak820mp:latest
+docker run --rm -p 8080:80 ghcr.io/fried0onion/openajazz-ak820mp:latest
+```
+
+The final image contains only nginx and the built static files. The included
+`docker/nginx.conf` sets cache rules, SPA fallback and basic security headers.
+
+For a remote server, put the container behind an HTTPS reverse proxy (Caddy, Traefik, nginx)
+and expose port `80` only to that proxy. WebHID requires a secure context; plain HTTP on a
+non-localhost hostname will not work.
 
 ### Vercel
+
+Production: <https://openak820mp.vercel.app>
 
 The app is a static Vite build; no server functions are required.
 
@@ -560,6 +593,14 @@ npm run build
 
 `vercel.json` is intentionally omitted: the default static build works. Add SPA rewrites only
 if you introduce path-based routing (the app uses hash navigation).
+
+### Deployment policy
+
+- **Vercel:** production deployments come from `main` only; preview deployments are disabled.
+- **Docker:** `.github/workflows/docker.yml` runs only for pushes to `main` and publishes
+  `latest` plus `sha-<commit>` tags to GHCR.
+- **CI:** lint, test and production build run for `main`, `dev-01` and pull requests. CI does
+  not deploy anything.
 
 ---
 

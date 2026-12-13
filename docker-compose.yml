@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: openajazz-ak820mp:latest
+    image: ghcr.io/fried0onion/openajazz-ak820mp:latest
     ports:
       - "8080:80"
     restart: unless-stopped
