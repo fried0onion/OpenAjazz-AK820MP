@@ -150,7 +150,7 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Bluetooth size={15} strokeWidth={1.8} />
               <span className="connect-label">
-                {bluetoothConnecting ? 'Connecting…' : 'Bluetooth battery'}
+                {bluetoothConnecting ? 'Connecting…' : 'Bluetooth'}
               </span>
             </button>
             <button

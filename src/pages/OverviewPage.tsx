@@ -53,7 +53,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               }
             >
               <Bluetooth size={15} strokeWidth={1.8} />
-              {bluetooth.connecting ? 'Connecting…' : 'Bluetooth battery'}
+              {bluetooth.connecting ? 'Connecting…' : 'Bluetooth'}
             </button>
             <button
               type="button"
@@ -273,7 +273,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               onClick={() => void bluetoothBattery.connect()}
             >
               <Bluetooth size={14} strokeWidth={1.8} />
-              {bluetooth.connecting ? 'Connecting…' : 'Bluetooth battery'}
+              {bluetooth.connecting ? 'Connecting…' : 'Bluetooth'}
             </button>
             {bluetooth.error && (
               <span className="muted" style={{ fontSize: '0.75rem' }}>
