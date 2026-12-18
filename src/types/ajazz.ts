@@ -158,11 +158,6 @@ export const KNOB_RECT = { x: 576, y: 40, w: 33, h: 33 };
 
 export type Colorway = 'graphite' | 'retro';
 
-export const COLORWAYS: Array<{ id: Colorway; label: string; hint: string }> = [
-  { id: 'graphite', label: 'Graphite / Yellow', hint: 'Black case, grey keycaps, yellow accents' },
-  { id: 'retro', label: 'Retro / Orange', hint: 'Beige case, two-tone keycaps, orange accents' },
-];
-
 // ---------------------------------------------------------------------------
 // HID usages and media codes
 // ---------------------------------------------------------------------------
@@ -596,8 +591,6 @@ export interface PersistedState {
   /** LED slot (0…107) → #RRGGBB */
   colors: Record<number, string>;
   settings: SettingsState;
-  /** Visual shell colourway only; not written to the keyboard. */
-  colorway: Colorway;
 }
 
 export const STORAGE_KEY = 'openajazz-ak820-state';
@@ -608,7 +601,6 @@ export const defaultState = (): PersistedState => ({
   lightsOff: false,
   colors: {},
   settings: { ...DEFAULT_SETTINGS },
-  colorway: 'graphite',
 });
 
 export interface StatusInfo {

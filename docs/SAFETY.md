@@ -29,7 +29,13 @@ document explains how the app avoids that.
    - Leaving the Music page or pressing Stop cancels the frame loop and re-applies the stored
      lighting (or the stored per-key map). The keyboard also reverts on its own when frames
      stop.
-6. **Diagnostics stay local.**
+6. **Bluetooth battery is read-only.**
+   - Web Bluetooth is used only for the standard Battery Service (`0x180F` / `0x2A19`).
+   - Only `startNotifications()` and `readValue()` are called; no writes and no vendor/OTA
+     services are accessed.
+   - Bluetooth-only connections force battery-only mode and disable every write-capable UI
+     section.
+7. **Diagnostics stay local.**
    - Capture is opt-in, stored in the tab’s memory, capped at 1000 entries, and only downloaded
      when the user asks.
    - The packet log is capped at 800 lines.
@@ -40,6 +46,7 @@ document explains how the app avoids that.
 - Send a factory reset or a keymap batch/reset.
 - Write key assignments or macros.
 - Open, read or write the keyboard’s typing interfaces.
+- Write to any Bluetooth characteristic or access proprietary BLE/OTA services.
 - Upload logs, audio or configuration anywhere.
 
 ## If something looks wrong

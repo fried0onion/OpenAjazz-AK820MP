@@ -115,6 +115,7 @@ export const PerKeyPage: React.FC<PerKeyPageProps> = ({ state }) => {
                   className={`swatch ${brush.toLowerCase() === preset.hex.toLowerCase() ? 'active' : ''}`}
                   style={{ backgroundColor: preset.hex, width: 24, height: 24 }}
                   title={preset.label}
+                  aria-label={preset.label}
                   onClick={() => setBrush(preset.hex)}
                 />
               ))}
@@ -176,7 +177,6 @@ export const PerKeyPage: React.FC<PerKeyPageProps> = ({ state }) => {
           paintMode
           colors={draft}
           onPaintKey={paint}
-          colorway={state.colorway}
         />
         <div className="stage-hint">
           Click or drag across keys to paint. Changes stay local until you send the map.

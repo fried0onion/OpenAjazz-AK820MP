@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  COLORWAYS,
   EFFECTS,
   FN_CODE,
   HARDWARE_EFFECTS,
@@ -98,9 +97,5 @@ describe('effects and palette', () => {
   it('has the eight firmware palette entries', () => {
     expect(PALETTE).toHaveLength(8);
     expect(PALETTE[7].hex).toBeNull();
-  });
-
-  it('offers both retail colourways', () => {
-    expect(COLORWAYS.map((option) => option.id)).toEqual(['graphite', 'retro']);
   });
 });

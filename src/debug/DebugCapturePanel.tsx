@@ -70,10 +70,10 @@ export const DebugCapturePanel: React.FC<DebugCapturePanelProps> = ({ isConnecte
       <div className="card-head">
         <div>
           <h3>
-            <Bug size={15} strokeWidth={1.8} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+            <Bug size={16} strokeWidth={1.8} style={{ verticalAlign: '-2px', marginRight: 6 }} />
             Diagnostics capture
           </h3>
-          <p className="muted" style={{ margin: '0.2rem 0 0', fontSize: '0.78rem' }}>
+          <p className="muted" style={{ margin: '0.2rem 0 0', fontSize: '0.8rem' }}>
             Opt-in. Records this app&apos;s HID packets and actions in this tab only. Nothing is
             uploaded; you choose if and when to download it.
           </p>

@@ -182,10 +182,11 @@ export class AjazzKeyboard {
   }
 
   /** Both known AK820 Max Plus PIDs, restricted to the vendor collection. */
-  static filters(): Array<Record<string, number>> {
-    return SAFE_MODE.products.map((productId) => ({
+  static filters(productId?: number): Array<Record<string, number>> {
+    const products = productId ? [productId] : SAFE_MODE.products;
+    return products.map((id) => ({
       vendorId: VENDOR_ID,
-      productId,
+      productId: id,
       usagePage: 0xff02,
       usage: 0x02,
     }));
@@ -213,13 +214,24 @@ export class AjazzKeyboard {
     }
   }
 
-  static async request(options: TransportOptions = {}): Promise<AjazzKeyboard | null> {
+  static async request(
+    options: TransportOptions & { productId?: number } = {},
+  ): Promise<AjazzKeyboard | null> {
     if (!AjazzKeyboard.isSupported()) return null;
-    const devices = await navigator.hid.requestDevice({ filters: AjazzKeyboard.filters() });
+    if (
+      options.productId !== undefined &&
+      !SAFE_MODE.products.includes(options.productId as 0xa036 | 0x8fff)
+    ) {
+      throw new Error(`Refusing unsupported product 0x${options.productId.toString(16)}.`);
+    }
+    const devices = await navigator.hid.requestDevice({
+      filters: AjazzKeyboard.filters(options.productId),
+    });
     const device = devices.find(
       (candidate) =>
         candidate.vendorId === VENDOR_ID &&
         SAFE_MODE.products.includes(candidate.productId as 0xa036 | 0x8fff) &&
+        (options.productId === undefined || candidate.productId === options.productId) &&
         AjazzKeyboard.isControl(candidate),
     );
     if (!device) return null;

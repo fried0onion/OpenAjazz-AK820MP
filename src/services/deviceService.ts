@@ -11,11 +11,11 @@ import {
   EFFECTS,
   LINK_FOR_PRODUCT,
   PRODUCT_WIRED,
+  PRODUCT_WIRELESS,
   STORAGE_KEY,
   VENDOR_ID,
   defaultState,
   powerForLink,
-  type Colorway,
   type LightingState,
   type LinkKind,
   type PersistedState,
@@ -57,7 +57,6 @@ export interface DeviceState {
   lightsOff: boolean;
   colors: Record<number, string>;
   settings: SettingsState;
-  colorway: Colorway;
   activeLive: LiveStyle | null;
   logs: string[];
 }
@@ -91,7 +90,6 @@ function loadPersisted(): PersistedState {
       lightsOff: Boolean(parsed.lightsOff),
       colors,
       settings,
-      colorway: parsed.colorway === 'retro' ? 'retro' : 'graphite',
     };
   } catch {
     return fallback;
@@ -106,7 +104,6 @@ function persist(state: DeviceState): void {
       lightsOff: state.lightsOff,
       colors: state.colors,
       settings: state.settings,
-      colorway: state.colorway,
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
   } catch {
@@ -143,7 +140,6 @@ class DeviceService {
     lightsOff: this.persisted.lightsOff,
     colors: this.persisted.colors,
     settings: this.persisted.settings,
-    colorway: this.persisted.colorway,
     activeLive: null,
     logs: ['[Init] OpenAjazz AK820 Max Plus configurator ready.'],
   };
@@ -182,15 +178,19 @@ class DeviceService {
     this.emit({ logs: [] });
   }
 
-  async connect(): Promise<boolean> {
+  async connect(mode?: 'wired' | 'wireless'): Promise<boolean> {
     if (!this.isSupported()) {
       this.log('[Connect] WebHID is not available in this browser.');
       return false;
     }
     if (this.state.isConnecting || this.keyboard) return true;
+    if (mode === 'wireless' && !this.isSupported()) return false;
+    const productId =
+      mode === 'wired' ? PRODUCT_WIRED : mode === 'wireless' ? PRODUCT_WIRELESS : undefined;
     this.emit({ isConnecting: true });
     try {
       const keyboard = await AjazzKeyboard.request({
+        productId,
         log: (line) => {
           this.log(line);
           debugLog('hid', line);
@@ -521,10 +521,6 @@ class DeviceService {
     }
   }
 
-  setColorway(colorway: Colorway): void {
-    this.emit({ colorway });
-  }
-
   /** Reset only the locally remembered profile. Nothing is written to hardware. */
   resetLocalConfig(): void {
     const fresh = defaultState();
@@ -533,7 +529,6 @@ class DeviceService {
       lightsOff: fresh.lightsOff,
       colors: fresh.colors,
       settings: fresh.settings,
-      colorway: fresh.colorway,
     });
     this.log('[Backup] Local profile reset. The keyboard was not touched.');
   }
@@ -590,7 +585,6 @@ class DeviceService {
         lightsOff: this.state.lightsOff,
         colors: this.state.colors,
         settings: this.state.settings,
-        colorway: this.state.colorway,
       } satisfies PersistedState,
     };
     return JSON.stringify(payload, null, 2);
@@ -627,7 +621,6 @@ class DeviceService {
         settings,
         colors,
         lightsOff: Boolean(config.lightsOff),
-        colorway: config.colorway === 'retro' ? 'retro' : this.state.colorway,
       });
       this.log('[Backup] Configuration imported. Use “Apply saved profile” to send it.');
       return { ok: true, message: 'Configuration loaded. Nothing was sent to the keyboard yet.' };

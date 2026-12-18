@@ -86,7 +86,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({ state }) => {
       </section>
 
       <section className="stage">
-        <LiveCanvas style={previewStyle} bands={previewStyle === 'audio' ? bands : undefined} colorway={state.colorway} />
+        <LiveCanvas style={previewStyle} bands={previewStyle === 'audio' ? bands : undefined} />
         <div className="stage-hint">
           {active
             ? `Streaming ${active} · 20 fps target · stored lighting returns on stop`
@@ -100,7 +100,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({ state }) => {
           {active ? (
             <button type="button" className="btn sm danger" onClick={() => void stopAll()}>
               <Power size={14} />
-              Stop stream
+              Stop
             </button>
           ) : (
             <span className="meta">
@@ -128,10 +128,10 @@ export const MusicPage: React.FC<MusicPageProps> = ({ state }) => {
             return (
               <div key={style.id} className={`card style-card ${activeStyle ? 'active' : ''}`} style={{ background: 'var(--color-well)' }}>
                 <div className="row between">
-                  <strong style={{ fontSize: '0.86rem' }}>{style.title}</strong>
+                  <strong style={{ fontSize: '0.85rem' }}>{style.title}</strong>
                   <span style={{ width: 9, height: 9, borderRadius: '50%', background: style.color }} />
                 </div>
-                <p className="muted" style={{ margin: 0, fontSize: '0.76rem' }}>
+                <p className="muted" style={{ margin: 0, fontSize: '0.75rem' }}>
                   {style.description}
                 </p>
                 <button
@@ -145,7 +145,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({ state }) => {
                       <Mic size={14} /> Start microphone
                     </>
                   ) : (
-                    'Launch'
+                    'Start'
                   )}
                 </button>
               </div>
@@ -158,7 +158,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({ state }) => {
         <section className="card">
           <div className="card-head">
             <h3>Microphone sensitivity</h3>
-            <SlidersHorizontal size={15} strokeWidth={1.8} className="muted" />
+            <SlidersHorizontal size={16} strokeWidth={1.8} className="muted" />
           </div>
           <div className="slider">
             <input
@@ -172,7 +172,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({ state }) => {
             />
             <output>{sensitivity.toFixed(1)}×</output>
           </div>
-          <p className="muted" style={{ margin: 0, fontSize: '0.76rem' }}>
+          <p className="muted" style={{ margin: 0, fontSize: '0.75rem' }}>
             Raises quiet signals without changing the system volume. Only used by the audio style.
           </p>
           {audioReady && (
@@ -185,7 +185,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({ state }) => {
         <section className="card">
           <div className="card-head">
             <h3>Streaming notes</h3>
-            <Radio size={15} strokeWidth={1.8} className="muted" />
+            <Radio size={16} strokeWidth={1.8} className="muted" />
           </div>
           <p className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>
             Live frames use the <span className="mono">0x09</span> stream begin command and{' '}

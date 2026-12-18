@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ArchiveRestore, Check, ClipboardCopy, Download, Trash2, Upload } from 'lucide-react';
-import { COLORWAYS, EFFECT_BY_MODE, RESPONSE_OPTIONS, SLEEP_OPTIONS, STORAGE_KEY } from '../types/ajazz';
+import { EFFECT_BY_MODE, RESPONSE_OPTIONS, SLEEP_OPTIONS, STORAGE_KEY } from '../types/ajazz';
 import { device, type DeviceState } from '../services/deviceService';
 
 interface BackupPageProps {
@@ -58,7 +58,6 @@ export const BackupPage: React.FC<BackupPageProps> = ({ state }) => {
   const effectName = EFFECT_BY_MODE[state.lighting.mode]?.name ?? `Mode ${state.lighting.mode}`;
   const sleepLabel = SLEEP_OPTIONS.find((option) => option.value === state.settings.sleep)?.label ?? '—';
   const responseLabel = RESPONSE_OPTIONS.find((option) => option.value === state.settings.response)?.label ?? '—';
-  const colorway = COLORWAYS.find((option) => option.id === state.colorway)?.label ?? state.colorway;
   const lit = Object.values(state.colors).filter((color) => color.toLowerCase() !== '#000000').length;
 
   return (
@@ -67,8 +66,8 @@ export const BackupPage: React.FC<BackupPageProps> = ({ state }) => {
         <div>
           <h2>Backup your keyboard profile</h2>
           <p>
-            The backup contains lighting, the stored per-key map, sleep/response/Fn settings and the
-            visual colourway. It does not include key remaps, macros or firmware state.
+            The backup contains lighting, the stored per-key map and sleep/response/Fn settings. It
+            does not include key remaps, macros, firmware state or the visual theme colourway.
           </p>
         </div>
         <span className="badge">JSON profile</span>
@@ -78,7 +77,7 @@ export const BackupPage: React.FC<BackupPageProps> = ({ state }) => {
         <div className="card">
           <span className="eyebrow">Lighting</span>
           <strong className="stat-value">{state.lightsOff ? 'LEDs off' : effectName}</strong>
-          <span className="muted" style={{ fontSize: '0.78rem' }}>
+          <span className="muted" style={{ fontSize: '0.8rem' }}>
             Brightness {state.lighting.brightness}/5 · speed {state.lighting.speed}/5 ·{' '}
             {state.lighting.direction === 0 ? 'L→R' : 'R→L'}
           </span>
@@ -86,15 +85,16 @@ export const BackupPage: React.FC<BackupPageProps> = ({ state }) => {
         <div className="card">
           <span className="eyebrow">Per-key map</span>
           <strong className="stat-value">{lit} lit slots</strong>
-          <span className="muted" style={{ fontSize: '0.78rem' }}>
-            {Object.keys(state.colors).length} entries remembered · mode 24
+          <span className="muted" style={{ fontSize: '0.8rem' }}>
+            {Object.keys(state.colors).length} entries remembered ·{' '}
+            {state.lighting.mode === 24 ? 'custom mode 24 active' : 'custom mode inactive'}
           </span>
         </div>
         <div className="card">
           <span className="eyebrow">Settings</span>
           <strong className="stat-value">{sleepLabel}</strong>
-          <span className="muted" style={{ fontSize: '0.78rem' }}>
-            Sleep · {responseLabel} · Fn {state.settings.fnSwitch ? 'on' : 'off'} · {colorway}
+          <span className="muted" style={{ fontSize: '0.8rem' }}>
+            Sleep · {responseLabel} · Fn {state.settings.fnSwitch ? 'on' : 'off'}
           </span>
         </div>
       </div>
@@ -105,7 +105,7 @@ export const BackupPage: React.FC<BackupPageProps> = ({ state }) => {
             <h3>Export</h3>
             <Download size={16} strokeWidth={1.8} className="muted" />
           </div>
-          <p className="muted" style={{ margin: 0, fontSize: '0.82rem' }}>
+          <p className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>
             Download a JSON file with the current profile. It contains no secrets, account data or
             telemetry.
           </p>
@@ -126,7 +126,7 @@ export const BackupPage: React.FC<BackupPageProps> = ({ state }) => {
             <h3>Import</h3>
             <Upload size={16} strokeWidth={1.8} className="muted" />
           </div>
-          <p className="muted" style={{ margin: 0, fontSize: '0.82rem' }}>
+          <p className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>
             Load a backup into this browser. Importing never writes to the keyboard; review the
             values, then use “Apply saved profile”.
           </p>
@@ -148,7 +148,7 @@ export const BackupPage: React.FC<BackupPageProps> = ({ state }) => {
             </button>
           </div>
           {!state.isConnected && (
-            <p className="muted" style={{ margin: 0, fontSize: '0.76rem' }}>
+            <p className="muted" style={{ margin: 0, fontSize: '0.75rem' }}>
               Connect the keyboard to apply the profile.
             </p>
           )}
@@ -167,7 +167,7 @@ export const BackupPage: React.FC<BackupPageProps> = ({ state }) => {
           <h3>Local profile</h3>
           <Trash2 size={15} strokeWidth={1.8} className="muted" />
         </div>
-        <p className="muted" style={{ margin: 0, fontSize: '0.82rem' }}>
+        <p className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>
           Clear the values this browser remembers. This only affects the saved profile in this
           browser; it does not change the keyboard.
         </p>

@@ -2,17 +2,17 @@ import React, { useEffect, useRef } from 'react';
 import { drawKeyboard } from '../lib/canvasRenderer';
 import { liveFrame, type LiveStyle } from '../lib/live';
 import { VIEW } from '../lib/layout';
-import type { Colorway } from '../types/ajazz';
+import { useColorway } from '../lib/theme';
 
 interface LiveCanvasProps {
   style: LiveStyle;
   bands?: () => number[];
-  colorway?: Colorway;
 }
 
 /** Animated preview of a host-driven live frame. */
-export const LiveCanvas: React.FC<LiveCanvasProps> = ({ style, bands, colorway = 'graphite' }) => {
+export const LiveCanvas: React.FC<LiveCanvasProps> = ({ style, bands }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const colorway = useColorway();
   const latest = useRef({ style, bands, colorway });
   useEffect(() => {
     latest.current = { style, bands, colorway };

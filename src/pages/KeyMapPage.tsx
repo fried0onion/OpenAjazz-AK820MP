@@ -48,7 +48,6 @@ export const KeyMapPage: React.FC<KeyMapPageProps> = ({ state }) => {
         <KeyboardCanvas
           selectedLed={selected}
           onSelectKey={setSelected}
-          colorway={state.colorway}
           appearance="product"
         />
         <div className="stage-hint">Click a key to locate it in the table</div>

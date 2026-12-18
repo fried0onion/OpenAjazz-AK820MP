@@ -86,7 +86,7 @@ export const LightingPage: React.FC<LightingPageProps> = ({ state }) => {
           </div>
         </div>
 
-        <p className="muted" style={{ fontSize: '0.78rem', margin: 0 }}>
+        <p className="muted" style={{ fontSize: '0.8rem', margin: 0 }}>
           All 16 firmware effects are available. The keyboard has no lighting read-back, so this
           panel shows the last value sent or saved in this browser.
         </p>
@@ -133,7 +133,7 @@ export const LightingPage: React.FC<LightingPageProps> = ({ state }) => {
           <div className="card">
             <div className="card-head">
               <h3>Brightness &amp; speed</h3>
-              <Sun size={15} strokeWidth={1.8} className="muted" />
+              <Sun size={16} strokeWidth={1.8} className="muted" />
             </div>
             <div className="field">
               <label htmlFor="simple-brightness">Brightness</label>
@@ -168,7 +168,7 @@ export const LightingPage: React.FC<LightingPageProps> = ({ state }) => {
                 <output>Level {lighting.speed}/5</output>
               </div>
             </div>
-            <p className="muted" style={{ fontSize: '0.76rem', margin: 0 }}>
+            <p className="muted" style={{ fontSize: '0.75rem', margin: 0 }}>
               Changes apply immediately. Connect over either link; live frames are on the Music page.
             </p>
           </div>
@@ -203,10 +203,11 @@ export const LightingPage: React.FC<LightingPageProps> = ({ state }) => {
                     className={`effect ${selected ? 'active' : ''}`}
                     onClick={() => applyEffect(effect)}
                     title={effect.description}
+                    aria-label={effect.name}
+                    aria-pressed={selected}
                   >
                     <EffectPreview
                       mode={effect.mode}
-                      colorway={state.colorway}
                       config={{
                         brightness: lighting.brightness,
                         speed: lighting.speed,
@@ -224,13 +225,13 @@ export const LightingPage: React.FC<LightingPageProps> = ({ state }) => {
 
           <div className="stack">
             <section className="stage" style={{ padding: '0.6rem' }}>
-              <KeyboardCanvas animate appearance="lighting" colorway={state.colorway} />
+              <KeyboardCanvas animate appearance="lighting" />
             </section>
 
             <section className="card">
               <div className="card-head">
                 <h3>Tune</h3>
-                <Sun size={15} strokeWidth={1.8} className="muted" />
+                <Sun size={16} strokeWidth={1.8} className="muted" />
               </div>
               <div className="field">
                 <label htmlFor="brightness">Brightness</label>
@@ -268,8 +269,8 @@ export const LightingPage: React.FC<LightingPageProps> = ({ state }) => {
 
               <div className="row between" style={{ paddingTop: '0.5rem', borderTop: '1px solid var(--color-line-soft)' }}>
                 <div>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 600 }}>Direction</div>
-                  <div className="muted" style={{ fontSize: '0.74rem' }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 600 }}>Direction</div>
+                  <div className="muted" style={{ fontSize: '0.75rem' }}>
                     {active?.hasDirection
                       ? 'Left-to-right or right-to-left travel.'
                       : 'This effect has a fixed direction.'}
@@ -313,12 +314,14 @@ export const LightingPage: React.FC<LightingPageProps> = ({ state }) => {
                     }`}
                     style={entry.hex ? { backgroundColor: entry.hex } : undefined}
                     title={entry.name}
+                    aria-label={entry.name}
+                    aria-pressed={lighting.colorIndex === entry.index}
                     disabled={active ? !active.hasColor : false}
                     onClick={() => apply({ colorIndex: entry.index })}
                   />
                 ))}
               </div>
-              <p className="muted" style={{ fontSize: '0.76rem', margin: 0 }}>
+              <p className="muted" style={{ fontSize: '0.75rem', margin: 0 }}>
                 {active?.hasColor
                   ? 'Firmware effects use one of eight palette colours. For arbitrary RGB, use the Per-Key page.'
                   : 'This effect renders its own palette; the colour selector does not apply.'}

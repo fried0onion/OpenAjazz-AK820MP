@@ -110,8 +110,8 @@ export const ShortcutsPage: React.FC = () => {
           <div className="row">
             <Volume2 size={16} strokeWidth={1.8} className="muted" />
             <div>
-              <div style={{ fontWeight: 600, fontSize: '0.86rem' }}>Rotary knob</div>
-              <div className="muted" style={{ fontSize: '0.76rem' }}>
+              <div style={{ fontWeight: 600, fontSize: '0.85rem' }}>Rotary knob</div>
+              <div className="muted" style={{ fontSize: '0.75rem' }}>
                 Rotate for volume, press to mute. The knob is not addressable as an RGB key.
               </div>
             </div>
@@ -139,7 +139,7 @@ export const ShortcutsPage: React.FC = () => {
             <div className="card-head">
               <div>
                 <h3>{group.title}</h3>
-                <p className="muted" style={{ margin: '0.15rem 0 0', fontSize: '0.78rem' }}>
+                <p className="muted" style={{ margin: '0.15rem 0 0', fontSize: '0.8rem' }}>
                   {group.description}
                 </p>
               </div>
