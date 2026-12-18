@@ -11,6 +11,10 @@ interface SidebarProps {
   linkKind: 'wired' | 'wireless' | null;
   battery: number | null;
   charging: boolean;
+  bluetoothConnected: boolean;
+  bluetoothBattery: number | null;
+  bluetoothName: string | null;
+  disabledTabs?: TabId[];
   onConnect: () => void;
 }
 
@@ -34,9 +38,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
   linkKind,
   battery,
   charging,
+  bluetoothConnected,
+  bluetoothBattery,
+  bluetoothName,
+  disabledTabs = [],
   onConnect,
 }) => {
   const linkText = linkKind === 'wireless' ? '2.4 GHz' : linkKind === 'wired' ? 'USB' : null;
+  const connected = isConnected || bluetoothConnected;
+  const bluetoothOnly = bluetoothConnected && !isConnected;
+  const deviceName = isConnecting
+    ? 'Connecting…'
+    : isConnected
+      ? detectedModel
+      : bluetoothOnly
+        ? bluetoothName || 'AK820 Bluetooth'
+        : 'Connect keyboard';
+  const deviceSub = isConnected
+    ? `${linkText ?? 'WebHID'}${battery !== null && !charging ? ` · ${battery}%` : charging ? ' · charging' : ''}`
+    : bluetoothOnly
+      ? `Bluetooth · ${bluetoothBattery !== null ? `${bluetoothBattery}%` : '…'} · battery only`
+      : 'USB / 2.4 GHz / Bluetooth';
+
   return (
     <aside className="sidebar">
       <a className="brand" href="#overview" onClick={() => setActiveTab('overview')}>
@@ -51,23 +74,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
         type="button"
         className="device-card"
         onClick={() => {
-          if (!isConnected) onConnect();
+          if (!connected) onConnect();
         }}
-        title={isConnected ? 'Keyboard connected' : 'Open the WebHID picker'}
+        title={connected ? 'Keyboard connected' : 'Open the WebHID picker (wired USB or 2.4 GHz)'}
       >
         <span
-          className={`dot ${isConnecting ? 'rec' : isConnected ? 'on' : ''}`}
+          className={`dot ${isConnecting ? 'rec' : connected ? 'on' : ''}`}
           aria-hidden="true"
         />
         <span className="device-copy">
-          <strong>
-            {isConnecting ? 'Connecting…' : isConnected ? detectedModel : 'Connect keyboard'}
-          </strong>
-          <small>
-            {isConnected
-              ? `${linkText ?? 'WebHID'}${battery !== null && !charging ? ` · ${battery}%` : charging ? ' · charging' : ''}`
-              : 'USB cable or 2.4 GHz receiver'}
-          </small>
+          <strong>{deviceName}</strong>
+          <small>{deviceSub}</small>
         </span>
       </button>
 
@@ -75,6 +92,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;
+          const disabled = disabledTabs.includes(item.id);
           return (
             <button
               key={item.id}
@@ -82,6 +100,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
               role="tab"
               aria-selected={active}
               className={active ? 'active' : ''}
+              disabled={disabled}
+              title={disabled ? 'Requires USB or 2.4 GHz' : undefined}
               onClick={() => setActiveTab(item.id)}
             >
               <Icon size={18} strokeWidth={1.8} />
@@ -107,14 +127,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
   );
 };
 
-export const MobileNav: React.FC<{ activeTab: TabId; setActiveTab: (tab: TabId) => void }> = ({
-  activeTab,
-  setActiveTab,
-}) => (
+export const MobileNav: React.FC<{
+  activeTab: TabId;
+  setActiveTab: (tab: TabId) => void;
+  disabledTabs?: TabId[];
+}> = ({ activeTab, setActiveTab, disabledTabs = [] }) => (
   <nav className="bottom-nav" role="tablist" aria-label="Sections">
     {NAV_ITEMS.map((item) => {
       const Icon = item.icon;
       const active = activeTab === item.id;
+      const disabled = disabledTabs.includes(item.id);
       return (
         <button
           key={item.id}
@@ -122,6 +144,7 @@ export const MobileNav: React.FC<{ activeTab: TabId; setActiveTab: (tab: TabId) 
           role="tab"
           aria-selected={active}
           className={active ? 'active' : ''}
+          disabled={disabled}
           onClick={() => setActiveTab(item.id)}
         >
           <Icon size={18} strokeWidth={1.8} />

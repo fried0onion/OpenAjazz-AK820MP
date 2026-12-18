@@ -111,3 +111,12 @@ describe('transport safety invariants', () => {
     ).rejects.toThrow(/configuration collection/);
   });
 });
+
+describe('explicit link picker filters', () => {
+  it('can restrict the WebHID picker to a single known product', () => {
+    expect(AjazzKeyboard.filters(PRODUCT_WIRED)).toEqual([
+      { vendorId: VENDOR_ID, productId: PRODUCT_WIRED, usagePage: 0xff02, usage: 0x02 },
+    ]);
+    expect(AjazzKeyboard.filters()).toHaveLength(2);
+  });
+});

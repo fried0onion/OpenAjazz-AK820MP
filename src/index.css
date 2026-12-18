@@ -1688,3 +1688,15 @@
     flex-direction: column;
   }
 }
+
+/* Disabled write sections while connected over battery-only Bluetooth. */
+.nav button:disabled,
+.bottom-nav button:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.nav button:disabled:hover {
+  background: transparent;
+  color: var(--color-ink-soft);
+}

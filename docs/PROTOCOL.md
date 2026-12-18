@@ -175,6 +175,29 @@ wireless `3` to “Fully charged”, and only shows the charging indicator on wi
 
 ---
 
+## Bluetooth battery (optional standard GATT)
+
+The vendor config protocol is not available over Bluetooth. The web app separately offers an
+optional **read-only** Web Bluetooth battery reader using the standard BLE Battery Service:
+
+| Item | Value |
+| :--- | :--- |
+| Service | `0x180F` (`battery_service`) |
+| Characteristic | `0x2A19` (`battery_level`) |
+| Operations | `startNotifications()`, `readValue()` fallback |
+| Validation | 1 byte; values > 100 ignored |
+| Writes | None |
+| Vendor / OTA services | Never accessed |
+
+The app requests `acceptAllDevices: true` with `optionalServices: ['battery_service']` so
+keyboards that do not advertise the service in their advertisement packet remain selectable.
+The initial read can be stale; notifications are authoritative. Whether the AK820 Max Plus
+exposes this service is hardware-dependent and not verified in the reference repos.
+
+When Bluetooth is the only active connection, the web app enters **battery-only mode**: it forces
+the Overview page and disables Lighting, Per-Key, Music, Backup and Settings. Bluetooth is never
+used for RGB, remap, settings or firmware traffic.
+
 ## Settings
 
 | Cmd | Values | Notes |

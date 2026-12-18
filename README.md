@@ -49,7 +49,7 @@ Full details and evidence: [`docs/PROTOCOL.md`](docs/PROTOCOL.md) and
 | :--- | :--- | :--- | :--- |
 | Wired USB | `1A2C:A036` | HID collection `0xFF02:0x02` | Verified |
 | 2.4 GHz receiver | `1A2C:8FFF` | Same vendor collection | Verified for status + lighting |
-| Bluetooth | — | Not exposed by the vendor software | Not supported |
+| Bluetooth | — | No vendor config interface | Optional read-only battery via standard BLE GATT (Web Bluetooth) |
 
 Typing is untouched: the configurator only talks to the separate vendor configuration
 interface. The keyboard's keyboard/mouse collections are not used.
@@ -62,7 +62,8 @@ interface. The keyboard's keyboard/mouse collections are not used.
 
 | Feature | Notes |
 | :--- | :--- |
-| Battery / charge status | `0x0E` reply: percent + charging / on-battery / full. Polled every 5 s. |
+| Battery / charge status | `0x0E` reply over USB / 2.4 GHz: percent + charging / on-battery / full. Polled every 5 s. |
+| Bluetooth battery (optional) | Read-only standard Battery Service (`0x180F` / `0x2A19`) via Web Bluetooth. Chromium only; hardware support on the AK820 Max Plus is not yet verified. When Bluetooth is the only connection, the app enters battery-only mode: Overview is shown and every write-capable section is disabled. |
 | 16 firmware lighting effects | Ripple LR/UD, Starry, Ejection, Spectrum, Kaleidoscope, Static, Breathing, Cross, Key Breathing, Scroll, Top/Bottom, Rain, Windmill, Sine, Galloping. |
 | Brightness / speed / direction | 1–5 levels; direction on the effects that support it. |
 | 8-colour palette | Red, green, blue, yellow, magenta, cyan, white, rainbow. |
@@ -109,6 +110,18 @@ Checks:
 npm test        # protocol, safety allowlist, transport, layout, effects
 npm run lint    # oxlint
 ```
+
+### Connecting
+
+- **Connect keyboard** opens the WebHID picker for wired USB and the 2.4 GHz receiver. The app
+  detects which link was chosen from the USB product ID — no manual wired/2.4 GHz switch is
+  needed.
+- **Bluetooth battery** is a separate read-only Web Bluetooth action on the Overview page. It
+  reads only the standard Battery Service and never writes RGB, keymaps, settings or firmware.
+- A previously authorised WebHID device and a previously authorised Bluetooth device are both
+  re-opened silently on page load when the browser supports it.
+- While connected via Bluetooth only, the app forces the Overview battery view and disables
+  Lighting, Per-Key, Music, Backup & Recovery and Settings.
 
 ### Permissions (Linux)
 
@@ -276,6 +289,23 @@ Over the 2.4 GHz receiver, state `1` is ambiguous: several 1A2C/Semico boards re
 battery and while charging. This app therefore never shows a charging state on the receiver — it
 shows the percentage and “On battery”, and keeps the charging indicator for wired USB only.
 
+### Bluetooth battery (standard GATT, not vendor protocol)
+
+The vendor configuration protocol is not exposed over Bluetooth. Separately, the app offers an
+optional read-only battery reader through the browser's Web Bluetooth API:
+
+- Service `0x180F` (`battery_service`), characteristic `0x2A19` (`battery_level`).
+- Subscribes to notifications and performs one initial `readValue()` fallback. The initial read
+  may be cached/stale; notifications keep it current.
+- Values above 100 are ignored.
+- Strictly read/notify on the battery characteristic. No writes and no vendor/OTA services.
+- Chromium only (Chrome/Edge/Opera) over HTTPS or localhost. Linux may require enabling Web
+  Bluetooth in `chrome://flags`.
+- Whether the AK820 Max Plus exposes this service is not verified; if the OS shows the keyboard's
+  battery in Bluetooth settings, this reader should be able to subscribe to the same GATT service.
+- When Bluetooth is the only active link, the app is in **battery-only mode**: Overview is forced,
+  write-capable navigation sections are disabled, and no WebHID/Bluetooth writes are possible.
+
 ### Settings
 
 | Cmd | Values | Notes |
@@ -342,10 +372,12 @@ OpenAjazz-AK820MP/
 │   │   └── live.ts                # Live animation styles + microphone spectrum source
 │   ├── services/
 │   │   ├── ajazz.ts               # Transport, framing, validation and command allowlist
+│   │   ├── bluetoothBattery.ts    # Read-only BLE Battery Service (0x180F/0x2A19) via Web Bluetooth
 │   │   └── deviceService.ts       # Singleton state, status polling, live loop, backup
 │   ├── types/
 │   │   ├── ajazz.ts               # Key/usage/palette/effect tables, persisted state
-│   │   └── webhid.d.ts            # Minimal WebHID typings
+│   │   ├── webhid.d.ts            # Minimal WebHID typings
+│   │   └── webbluetooth.d.ts      # Minimal Web Bluetooth typings
 │   ├── debug/
 │   │   ├── DebugCapturePanel.tsx  # Opt-in local capture and JSON export
 │   │   └── debugLog.ts            # Bounded client-side diagnostic log
@@ -357,7 +389,9 @@ OpenAjazz-AK820MP/
 │   ├── protocol.test.ts           # Framing, validation, status parsing, allowlist
 │   ├── transport.test.ts          # Fake-HID safety integration test
 │   ├── layout.test.ts             # 82-key/LED map invariants
-│   └── effects.test.ts            # Effect/live frame bounds
+│   ├── effects.test.ts            # Effect/live frame bounds
+│   ├── power.test.ts              # Wired vs 2.4 GHz charging interpretation
+│   └── bluetoothBattery.test.ts   # BLE battery parsing + unsupported fallback
 ├── docs/
 │   ├── PROTOCOL.md                # Full command/evidence reference
 │   └── SAFETY.md                  # Safety model, recovery and extension checklist

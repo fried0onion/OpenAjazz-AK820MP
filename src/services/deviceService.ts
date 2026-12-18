@@ -11,6 +11,7 @@ import {
   EFFECTS,
   LINK_FOR_PRODUCT,
   PRODUCT_WIRED,
+  PRODUCT_WIRELESS,
   STORAGE_KEY,
   VENDOR_ID,
   defaultState,
@@ -182,15 +183,19 @@ class DeviceService {
     this.emit({ logs: [] });
   }
 
-  async connect(): Promise<boolean> {
+  async connect(mode?: 'wired' | 'wireless'): Promise<boolean> {
     if (!this.isSupported()) {
       this.log('[Connect] WebHID is not available in this browser.');
       return false;
     }
     if (this.state.isConnecting || this.keyboard) return true;
+    if (mode === 'wireless' && !this.isSupported()) return false;
+    const productId =
+      mode === 'wired' ? PRODUCT_WIRED : mode === 'wireless' ? PRODUCT_WIRELESS : undefined;
     this.emit({ isConnecting: true });
     try {
       const keyboard = await AjazzKeyboard.request({
+        productId,
         log: (line) => {
           this.log(line);
           debugLog('hid', line);
