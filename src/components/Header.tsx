@@ -2,6 +2,7 @@ import React from 'react';
 import { Bluetooth, Unplug, Usb } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { NAV_BY_ID, type TabId } from '../navigation';
+import { linkLabel } from '../types/ajazz';
 
 interface HeaderProps {
   activeTab: TabId;
@@ -45,7 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
   onDisconnectBluetooth,
 }) => {
   const page = NAV_BY_ID[activeTab];
-  const linkLabel = linkKind === 'wireless' ? '2.4 GHz' : linkKind === 'wired' ? 'USB' : null;
+  const linkText = linkKind ? linkLabel(linkKind) : null;
   const batteryLevel = battery !== null ? Math.max(0, Math.min(100, battery)) : null;
   const connected = isConnected || bluetoothOnly;
   const statusName = isConnecting
@@ -55,7 +56,7 @@ export const Header: React.FC<HeaderProps> = ({
       : bluetoothOnly
         ? bluetoothName || 'AK820 Bluetooth'
         : 'Not connected';
-  const statusLink = isConnected ? linkLabel : bluetoothOnly ? 'Bluetooth' : null;
+  const statusLink = isConnected ? linkText : bluetoothOnly ? 'Bluetooth' : null;
   const statusTitle = connected ? statusName : 'No keyboard connected';
 
   return (
@@ -97,7 +98,7 @@ export const Header: React.FC<HeaderProps> = ({
           )}
           {bluetoothConnected && (
             <div title="Bluetooth battery (read-only)">
-              <Bluetooth size={13} strokeWidth={1.8} />
+              <Bluetooth size={14} strokeWidth={1.8} />
               {bluetoothBattery !== null ? `${bluetoothBattery}%` : '…'}
             </div>
           )}
@@ -112,7 +113,13 @@ export const Header: React.FC<HeaderProps> = ({
         <ThemeToggle />
 
         {isConnected ? (
-          <button type="button" className="btn" onClick={onDisconnect} title="Disconnect the keyboard">
+          <button
+            type="button"
+            className="btn"
+            onClick={onDisconnect}
+            title="Disconnect the keyboard"
+            aria-label="Disconnect keyboard"
+          >
             <Unplug size={15} strokeWidth={1.8} />
             <span className="connect-label">Disconnect</span>
           </button>
@@ -122,6 +129,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="btn"
             onClick={onDisconnectBluetooth}
             title="Disconnect Bluetooth battery reader"
+            aria-label="Disconnect Bluetooth battery reader"
           >
             <Unplug size={15} strokeWidth={1.8} />
             <span className="connect-label">Disconnect</span>
@@ -138,10 +146,11 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'Connect Bluetooth battery (read-only)'
                   : 'Web Bluetooth is not available in this browser'
               }
+              aria-label="Connect Bluetooth battery"
             >
               <Bluetooth size={15} strokeWidth={1.8} />
               <span className="connect-label">
-                {bluetoothConnecting ? 'Connecting…' : 'Bluetooth'}
+                {bluetoothConnecting ? 'Connecting…' : 'Bluetooth battery'}
               </span>
             </button>
             <button
@@ -150,9 +159,12 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onConnect}
               disabled={isConnecting}
               title="Open the WebHID device picker (wired USB or 2.4 GHz receiver)"
+              aria-label="Connect keyboard"
             >
               <Usb size={15} strokeWidth={1.8} />
-              <span className="connect-label">{isConnecting ? 'Connecting…' : 'Connect'}</span>
+              <span className="connect-label">
+                {isConnecting ? 'Connecting…' : 'Connect keyboard'}
+              </span>
             </button>
           </>
         )}

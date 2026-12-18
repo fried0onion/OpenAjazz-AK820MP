@@ -2,12 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { drawKeyboard } from '../lib/canvasRenderer';
 import { frameForEffect, type EffectConfig } from '../lib/effects';
 import { VIEW } from '../lib/layout';
-import type { Colorway } from '../types/ajazz';
+import { useColorway } from '../lib/theme';
 
 interface EffectPreviewProps {
   mode: number;
   config?: Partial<EffectConfig>;
-  colorway?: Colorway;
   className?: string;
 }
 
@@ -15,10 +14,10 @@ interface EffectPreviewProps {
 export const EffectPreview: React.FC<EffectPreviewProps> = ({
   mode,
   config,
-  colorway = 'graphite',
   className = '',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const colorway = useColorway();
   const [visible, setVisible] = useState(true);
   const brightness = config?.brightness ?? 5;
   const speed = config?.speed ?? 3;

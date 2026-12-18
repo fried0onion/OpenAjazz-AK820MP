@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Battery, BatteryCharging, Bluetooth, Cpu, Gauge, Keyboard, Power, RefreshCw, Usb, Wifi } from 'lucide-react';
 import { KeyboardCanvas } from '../components/KeyboardCanvas';
-import { KEY_BY_LED, codeName, usageLabel } from '../types/ajazz';
+import { KEY_BY_LED, codeName, linkLabel, usageLabel } from '../types/ajazz';
 import { device, type DeviceState } from '../services/deviceService';
 import { bluetoothBattery, type BluetoothBatteryState } from '../services/bluetoothBattery';
 
@@ -31,7 +31,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   return (
     <div className="stack">
       {!state.isConnected && !bluetooth.connected && (
-        <section className="welcome">
+        <section className="welcome" style={{ alignItems: 'flex-start' }}>
           <div>
             <h2>Connect your AK820 Max Plus</h2>
             <p>
@@ -70,7 +70,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       )}
 
       {bluetoothOnly && (
-        <section className="welcome" style={{ borderLeftColor: 'var(--color-info)' }}>
+        <section className="welcome" style={{ alignItems: 'flex-start', borderLeftColor: 'var(--color-info)' }}>
           <div>
             <h2>Connected via Bluetooth — battery only</h2>
             <p>
@@ -87,7 +87,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         <KeyboardCanvas
           selectedLed={selectedLed}
           onSelectKey={setSelectedLed}
-          colorway={state.colorway}
           appearance="product"
         />
         <div className="stage-hint">
@@ -107,7 +106,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               75% ANSI · 82 keys + rotary knob · south-facing RGB
             </div>
           </div>
-          <div className="mono faint" style={{ fontSize: '0.72rem' }}>
+          <div className="mono faint" style={{ fontSize: '0.7rem' }}>
             VID {state.vendorId} · PID {state.productId}
           </div>
         </div>
@@ -147,7 +146,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               </div>
             )}
           </div>
-          <div className="muted" style={{ fontSize: '0.76rem' }}>
+          <div className="muted" style={{ fontSize: '0.75rem' }}>
             {state.isConnected
               ? state.linkKind === 'wireless'
                 ? `${state.powerName}. Charging state is not reported reliably over 2.4 GHz.`
@@ -175,10 +174,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           </div>
           <div>
             <div className="stat-value">
-              {state.isConnected
-                ? state.linkKind === 'wireless'
-                  ? '2.4 GHz receiver'
-                  : 'Wired USB'
+              {state.isConnected && state.linkKind
+                ? linkLabel(state.linkKind)
                 : bluetoothOnly
                   ? 'Bluetooth'
                   : 'Disconnected'}
@@ -237,8 +234,11 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               <div className="stat-value">
                 {bluetoothLevel !== null ? `${bluetoothLevel}%` : 'Waiting for battery…'}
               </div>
-              <div className="muted" style={{ fontSize: '0.76rem' }}>
+              <div className="muted" style={{ fontSize: '0.75rem' }}>
                 {bluetooth.deviceName ?? 'Bluetooth device'} · notifications
+                {bluetooth.battery === null
+                  ? ' · waiting for the keyboard to report a level'
+                  : ''}
               </div>
               {bluetoothLevel !== null && (
                 <div className="battery-bar" style={{ marginTop: '0.5rem', maxWidth: 260 }}>
@@ -273,28 +273,22 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               onClick={() => void bluetoothBattery.connect()}
             >
               <Bluetooth size={14} strokeWidth={1.8} />
-              {bluetooth.connecting ? 'Connecting…' : 'Connect Bluetooth battery'}
+              {bluetooth.connecting ? 'Connecting…' : 'Bluetooth battery'}
             </button>
             {bluetooth.error && (
-              <span className="muted" style={{ fontSize: '0.76rem' }}>
+              <span className="muted" style={{ fontSize: '0.75rem' }}>
                 {bluetooth.error}
               </span>
             )}
           </div>
         )}
 
-        {bluetooth.connected && bluetooth.battery === null && (
-          <p className="muted" style={{ margin: 0, fontSize: '0.76rem' }}>
-            Waiting for a battery notification. The keyboard may not expose the standard Battery
-            Service over Bluetooth.
-          </p>
-        )}
       </section>
 
       <section className="card">
         <div className="card-head">
           <h3>Selected key</h3>
-          <Keyboard size={15} strokeWidth={1.8} className="muted" />
+          <Keyboard size={16} strokeWidth={1.8} className="muted" />
         </div>
         {selected ? (
           <div className="kv-grid">
@@ -328,16 +322,16 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             </div>
           </div>
         ) : (
-          <p className="muted" style={{ margin: 0, fontSize: '0.84rem' }}>
+          <p className="muted" style={{ margin: 0, fontSize: '0.85rem' }}>
             Click a key on the board to inspect its HID usage, LED slot and current per-key colour.
           </p>
         )}
       </section>
 
-      <section className="welcome" style={{ borderLeftColor: 'var(--color-info)' }}>
+      <section className="welcome" style={{ alignItems: 'flex-start', borderLeftColor: 'var(--color-info)' }}>
         <div>
           <h2 style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-            <Gauge size={17} strokeWidth={1.8} />
+            <Gauge size={16} strokeWidth={1.8} />
             Battery display shortcut
           </h2>
           <p>

@@ -179,6 +179,7 @@ export function App() {
             </div>
           )}
 
+          <div id={`panel-${shownTab}`} role="tabpanel">
           {shownTab === 'overview' && (
             <OverviewPage
               state={state}
@@ -195,8 +196,9 @@ export function App() {
           {shownTab === 'keymap' && <KeyMapPage state={state} />}
           {shownTab === 'macros' && <MacrosPage />}
           {shownTab === 'backup' && <BackupPage state={state} />}
-          {shownTab === 'diagnostics' && <DiagnosticsPage state={state} />}
+          {shownTab === 'diagnostics' && <DiagnosticsPage state={state} bluetooth={bluetooth} />}
           {shownTab === 'settings' && <SettingsPage state={state} />}
+          </div>
 
           <AiDisclaimer />
           <SiteFooter />

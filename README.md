@@ -1,4 +1,4 @@
-# OpenAjazz — AK820 Max Plus WebHID Configurator
+# OpenAjazz — AK820 Max Plus Configurator
 
 **[openak820mp.vercel.app](https://openak820mp.vercel.app)**
 
@@ -70,9 +70,9 @@ interface. The keyboard's keyboard/mouse collections are not used.
 | Per-key RGB | 108-slot custom map, painted in the browser and stored on the keyboard (mode 24). |
 | Music / live frames | Host-generated frames at a 20 fps target; five styles including microphone-reactive audio. |
 | Sleep timer / key response / Fn switch | Vendor `0x0C`, `0x0D`, `0x10` settings. The reports are sent; their effects are labelled as not independently measured. |
-| Backup / restore | JSON export + import of lighting, per-key map, settings and visual colourway. |
+| Backup / restore | JSON export + import of lighting, per-key map and settings. |
 | Diagnostics | 800-line packet log, opt-in capture, JSON download, command allowlist view. |
-| Two colourways | Graphite/Yellow and Retro/Orange keyboard renders (visual only). |
+| Theme-matched colourway | Dark mode renders Graphite/Yellow; light mode renders Retro/Orange, everywhere automatically (visual only). |
 | Dark / light UI theme | Persisted in `localStorage`. |
 
 ### Deliberately disabled
@@ -364,11 +364,12 @@ OpenAjazz-AK820MP/
 │   │   ├── MacrosPage.tsx         # Macro/remap safety explainer (read-only)
 │   │   ├── BackupPage.tsx         # JSON export/import + apply saved profile
 │   │   ├── DiagnosticsPage.tsx    # Device info, allowlist, packet log, capture
-│   │   └── SettingsPage.tsx       # Sleep, response, Fn switch, colourway, profile
+│   │   └── SettingsPage.tsx       # Sleep, response, Fn switch, appearance preview, profile
 │   ├── lib/
 │   │   ├── canvasRenderer.ts      # DPR-aware product/lighting keyboard renderer
 │   │   ├── effects.ts             # Approximate firmware-effect frames & colour helpers
 │   │   ├── layout.ts              # Logical AK820 75% key rectangles and positions
+│   │   ├── theme.ts               # Dark→Graphite / Light→Retro colourway mapping
 │   │   └── live.ts                # Live animation styles + microphone spectrum source
 │   ├── services/
 │   │   ├── ajazz.ts               # Transport, framing, validation and command allowlist
@@ -501,7 +502,7 @@ diagnostic log. Neither leaves the browser tab.
 
 #### 6. Backup and restore
 
-`BackupPage` exports `{ lighting, lightsOff, colors, settings, colorway }`. Import validates every
+`BackupPage` exports `{ lighting, lightsOff, colors, settings }`. Import validates every
 mode, range, LED slot and colour, stores the profile locally, and sends nothing until **Apply
 saved profile** is pressed.
 
@@ -515,8 +516,7 @@ saved profile** is pressed.
   lighting: { mode, brightness, speed, direction, colorIndex },
   lightsOff: boolean,
   colors: Record<number, string>,   // LED slot -> #RRGGBB
-  settings: { sleep, response, fnSwitch },
-  colorway: 'graphite' | 'retro'
+  settings: { sleep, response, fnSwitch }
 }
 ```
 
@@ -567,8 +567,7 @@ Exported JSON contains only values this app can safely write:
     "lighting": { "mode": 7, "brightness": 5, "speed": 4, "direction": 0, "colorIndex": 7 },
     "lightsOff": false,
     "colors": { "15": "#ff0000" },
-    "settings": { "sleep": 1, "response": 1, "fnSwitch": false },
-    "colorway": "graphite"
+    "settings": { "sleep": 1, "response": 1, "fnSwitch": false }
   }
 }
 ```

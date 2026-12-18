@@ -24,7 +24,7 @@ export const MacrosPage: React.FC = () => (
           <h3>Single-key remap — <span className="mono">0x04</span></h3>
           <KeyRound size={16} strokeWidth={1.8} className="muted" />
         </div>
-        <p className="muted" style={{ margin: 0, fontSize: '0.84rem' }}>
+        <p className="muted" style={{ margin: 0, fontSize: '0.85rem' }}>
           Packet shape: <span className="mono">AA 55 CC 33 04 layer+1 source target</span>. Layer 0
           is base, layer 1 is Fn. Both sources agree the packet is sent by the vendor app, but the
           effect of a target byte of <span className="mono">0</span> (default vs. disabled) is
@@ -41,7 +41,7 @@ export const MacrosPage: React.FC = () => (
           <h3>Macro block — <span className="mono">0x00–0x02</span></h3>
           <FileCode2 size={16} strokeWidth={1.8} className="muted" />
         </div>
-        <p className="muted" style={{ margin: 0, fontSize: '0.84rem' }}>
+        <p className="muted" style={{ margin: 0, fontSize: '0.85rem' }}>
           Three 54-byte chunks form a 162-byte record:{' '}
           <span className="mono">[layer+1, source, repeat, eventCount, ...(usage, timing)]</span>.
           Only key-down/key-up events are encoded; mouse events are dropped. The timing byte packs a

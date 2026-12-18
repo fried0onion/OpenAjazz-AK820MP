@@ -1,7 +1,6 @@
 import {
   ArchiveRestore,
   Command,
-  Keyboard,
   KeySquare,
   LayoutDashboard,
   Music,
@@ -51,14 +50,14 @@ export const NAV_ITEMS: NavItem[] = [
   {
     id: 'perKey',
     label: 'Per-Key',
-    title: 'Per-key RGB',
+    title: 'Per-Key RGB',
     subtitle: 'Paint keys and store a static colour map on the keyboard.',
     icon: Palette,
   },
   {
     id: 'music',
     label: 'Music',
-    title: 'Music & live frames',
+    title: 'Music & Live Frames',
     subtitle: 'Host-driven lighting that follows audio or a built-in animation.',
     icon: Music,
   },
@@ -71,8 +70,8 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     id: 'keymap',
-    label: 'Key map',
-    title: 'Key map',
+    label: 'Key Map',
+    title: 'Key Map',
     subtitle: 'Physical keys, HID usages and LED slots for the AK820 Max Plus.',
     icon: KeySquare,
   },
@@ -86,7 +85,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     id: 'backup',
     label: 'Backup & Recovery',
-    title: 'Backup and Recovery',
+    title: 'Backup & Recovery',
     subtitle: 'Export and restore the settings this app can safely write.',
     icon: ArchiveRestore,
   },
@@ -112,5 +111,3 @@ export const NAV_BY_ID = Object.fromEntries(
 
 export const isTabId = (value: string | null | undefined): value is TabId =>
   Boolean(value) && NAV_ITEMS.some((item) => item.id === value);
-
-export const KEYBOARD_ICON = Keyboard;

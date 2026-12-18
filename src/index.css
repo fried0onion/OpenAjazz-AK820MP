@@ -355,15 +355,6 @@
   text-overflow: ellipsis;
 }
 
-.battery-gauge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--color-ink-soft);
-}
-
 .battery-cell {
   width: 24px;
   height: 12px;
@@ -448,10 +439,6 @@
 
 .btn.primary:hover {
   background: color-mix(in srgb, var(--color-primary) 88%, var(--color-app));
-}
-
-.btn.ghost {
-  background: transparent;
 }
 
 .btn.danger {
@@ -719,25 +706,6 @@
   background: conic-gradient(#f2555a, #f5b942, #4ade80, #38bdf8, #6366f1, #d946ef, #f2555a);
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.55rem;
-  border: 1px solid var(--color-line-2);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--color-ink-soft);
-  font: 500 0.78rem var(--font-sans);
-  cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease;
-}
-
-.chip:hover {
-  background: var(--color-panel-2);
-  color: var(--color-ink);
-}
-
 /* ---------------------------------------------------------------------------
    Cards and layout primitives
    --------------------------------------------------------------------------- */
@@ -766,22 +734,6 @@
 }
 
 /* Shared typography tiers used across pages and panels. */
-.card-title {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--color-ink);
-}
-
-.section-title {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--color-ink);
-}
-
 .page-title {
   margin: 0;
   font-size: 1.55rem;
@@ -798,13 +750,7 @@
   color: var(--color-ink-soft);
   font-family: var(--font-sans);
 }
-
-.eyebrow.text-accent { color: var(--color-accent); }
-.eyebrow.text-success { color: var(--color-success); }
-.eyebrow.text-warning { color: var(--color-warning); }
 .eyebrow.text-danger { color: var(--color-danger); }
-.eyebrow.text-info { color: var(--color-info); }
-
 .card-head .meta {
   font-size: 0.75rem;
   color: var(--color-ink-soft);
@@ -1045,44 +991,6 @@
   font-size: 0.82rem;
 }
 
-.rows li .grow {
-  flex: 1;
-  min-width: 0;
-}
-
-.rows li.empty {
-  justify-content: center;
-  border-style: dashed;
-  color: var(--color-faint);
-  background: transparent;
-}
-
-.toast-stack {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  z-index: 60;
-}
-
-.toast {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 0.8rem;
-  border: 1px solid var(--color-line-2);
-  border-radius: 10px;
-  background: var(--color-panel-2);
-  color: var(--color-ink);
-  font-size: 0.82rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-}
-
-.toast.ok svg { color: var(--color-success); }
-.toast.error svg { color: var(--color-danger); }
-
 /* Mobile bottom navigation */
 .bottom-nav {
   display: none;
@@ -1129,59 +1037,6 @@
 
 .bottom-nav button.active svg {
   color: var(--color-accent);
-}
-
-/* ---------------------------------------------------------------------------
-   Shared utilities used by several panels
-   --------------------------------------------------------------------------- */
-.shortcuts-hero-glow {
-  background: radial-gradient(
-    700px 260px at 88% -20%,
-    color-mix(in srgb, var(--color-accent) 14%, transparent),
-    transparent 70%
-  );
-}
-
-.shortcut-key {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.55rem;
-  height: 1.5rem;
-  padding: 0 0.4rem;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 0.4rem;
-  background: var(--color-raised);
-  color: var(--color-ink);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-ink) 10%, transparent);
-}
-
-.shortcut-key-wide {
-  min-width: auto;
-  padding: 0 0.55rem;
-}
-
-.btn-segment-active {
-  background-color: var(--color-primary);
-  color: var(--color-primary-ink);
-  font-weight: 700;
-}
-
-.btn-segment-inactive {
-  background-color: var(--color-raised);
-  color: var(--color-ink-soft);
-  border: 1px solid var(--color-line-strong);
-}
-
-.btn-segment-inactive:hover {
-  background-color: var(--color-chip);
-  color: var(--color-ink);
-  border-color: var(--color-ink-mute);
 }
 
 /* ---------------------------------------------------------------------------
@@ -1574,54 +1429,6 @@
   font-size: 0.78rem;
 }
 
-.colorway-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 0.85rem;
-}
-
-.colorway-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding: 0.6rem;
-  border: 1px solid var(--color-line);
-  border-radius: 12px;
-  background: var(--color-well);
-  color: var(--color-ink);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
-}
-
-.colorway-card:hover {
-  border-color: var(--color-line-2);
-}
-
-.colorway-card.active {
-  border-color: var(--color-accent);
-  box-shadow: inset 0 0 0 1px var(--color-accent);
-}
-
-.colorway-card strong {
-  font-size: 0.82rem;
-}
-
-.colorway-card span {
-  font-size: 0.74rem;
-}
-
-.colorway-preview {
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--color-stage);
-  padding: 0.2rem;
-}
-
-.colorway-preview canvas {
-  display: block;
-  width: 100%;
-}
 
 .color-input {
   width: 36px;

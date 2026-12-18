@@ -1,6 +1,7 @@
 import React from 'react';
 import { Code2 } from 'lucide-react';
 import { NAV_ITEMS, type TabId } from '../navigation';
+import { linkLabel } from '../types/ajazz';
 
 interface SidebarProps {
   activeTab: TabId;
@@ -44,7 +45,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   disabledTabs = [],
   onConnect,
 }) => {
-  const linkText = linkKind === 'wireless' ? '2.4 GHz' : linkKind === 'wired' ? 'USB' : null;
+  const linkText = linkKind ? linkLabel(linkKind) : null;
   const connected = isConnected || bluetoothConnected;
   const bluetoothOnly = bluetoothConnected && !isConnected;
   const deviceName = isConnecting
@@ -99,9 +100,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               role="tab"
               aria-selected={active}
+              aria-controls={`panel-${item.id}`}
               className={active ? 'active' : ''}
               disabled={disabled}
-              title={disabled ? 'Requires USB or 2.4 GHz' : undefined}
+              title={disabled ? 'Requires Wired USB or 2.4 GHz receiver' : undefined}
               onClick={() => setActiveTab(item.id)}
             >
               <Icon size={18} strokeWidth={1.8} />
@@ -121,7 +123,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <Code2 size={14} strokeWidth={1.8} />
           source
         </a>
-        <span className="version">webhid</span>
+        <span className="version">webhid + ble</span>
       </div>
     </aside>
   );
@@ -143,6 +145,7 @@ export const MobileNav: React.FC<{
           type="button"
           role="tab"
           aria-selected={active}
+          aria-controls={`panel-${item.id}`}
           className={active ? 'active' : ''}
           disabled={disabled}
           onClick={() => setActiveTab(item.id)}

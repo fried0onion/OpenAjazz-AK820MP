@@ -28,11 +28,11 @@ export const LogViewer: React.FC<LogViewerProps> = ({ logs, onClear }) => {
       <div className="card-head">
         <div>
           <h3>
-            <Terminal size={15} strokeWidth={1.8} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+            <Terminal size={16} strokeWidth={1.8} style={{ verticalAlign: '-2px', marginRight: 6 }} />
             Packet log
           </h3>
-          <p className="muted" style={{ margin: '0.2rem 0 0', fontSize: '0.78rem' }}>
-            Hub, status and command traffic from this browser tab. Capped at 800 lines.
+          <p className="muted" style={{ margin: '0.2rem 0 0', fontSize: '0.8rem' }}>
+            HID, status and command traffic from this browser tab. Capped at 800 lines.
           </p>
         </div>
         <div className="row">

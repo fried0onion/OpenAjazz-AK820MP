@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { device, type DeviceState } from '../services/deviceService';
-import type { Colorway, LightingState } from '../types/ajazz';
+import type { LightingState } from '../types/ajazz';
+import { useColorway } from '../lib/theme';
 import { drawKeyboard, keyAtPoint } from '../lib/canvasRenderer';
 import { frameForEffect, frameFromHexMap, type EffectConfig, type Rgb } from '../lib/effects';
 import { VIEW } from '../lib/layout';
@@ -11,7 +12,6 @@ interface KeyboardCanvasProps {
   onPaintKey?: (led: number) => void;
   lighting?: LightingState;
   colors?: Record<number, string>;
-  colorway?: Colorway;
   showLabels?: boolean;
   glow?: boolean;
   dim?: number;
@@ -31,7 +31,6 @@ export const KeyboardCanvas: React.FC<KeyboardCanvasProps> = ({
   onPaintKey,
   lighting,
   colors,
-  colorway,
   showLabels = true,
   glow = true,
   dim = 1,
@@ -47,7 +46,7 @@ export const KeyboardCanvas: React.FC<KeyboardCanvasProps> = ({
 
   const activeLighting = lighting ?? deviceState.lighting;
   const activeColors = colors ?? deviceState.colors;
-  const activeColorway = colorway ?? deviceState.colorway;
+  const activeColorway = useColorway();
 
   const effectConfig: EffectConfig = useMemo(
     () => ({
